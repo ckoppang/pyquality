@@ -1,0 +1,40 @@
+# pyquality configuration
+# Gate defaults mirror SonarQube's built-in "Sonar way" quality gate.
+# For a legacy codebase, loosen ratings (e.g. C) and tighten over time,
+# or run with --since origin/main to gate only new/changed code (PR mode).
+
+analysis:
+  paths: ["."]
+  exclude:
+    - .git
+    - .venv
+    - venv
+    - .tox
+    - __pycache__
+    - node_modules
+    - build
+    - dist
+    - .eggs
+    - .mypy_cache
+  line_length: 120
+  max_complexity: 10          # cyclomatic complexity threshold (Sonar default ~10)
+  duplication_min_tokens: 60  # min identical token run to count as duplication
+  bandit_skips: ["B101"]      # assert_used; remove to flag asserts
+  coverage_file: null         # auto-detects coverage.py JSON, Cobertura, LCOV,
+                              # JaCoCo, and Clover reports in well-known paths
+  test_report: null           # optional JUnit XML test results (pytest,
+                              # Playwright, Jest, Gradle); advisory only
+  # Semantic clone detection (--semantic-dup; advisory, never gates).
+  # Requires: pip install pyquality[semantic]
+  semantic_model: jinaai/jina-code-embeddings-0.5b
+  semantic_threshold: 0.9     # min cosine similarity to report a pair
+  semantic_min_lines: 5       # ignore functions shorter than this
+
+gate:
+  max_blocker_issues: 0
+  max_critical_issues: 0
+  min_reliability_rating: C        # worst acceptable rating (A best - E worst)
+  min_security_rating: A
+  min_maintainability_rating: A    # A = tech debt ratio <= 5%
+  max_duplicated_lines_density: 3.0
+  min_coverage: 80.0               # skipped automatically if no coverage data

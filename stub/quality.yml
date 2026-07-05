@@ -1,0 +1,22 @@
+# === The only file a scanned repo needs. ===
+# Save as .github/workflows/quality.yml in the repo you want scanned.
+# Everything else (analyzers, rules, gate logic, reports) lives in the
+# central scanner repo and is versioned with the @v1 tag.
+name: Code quality
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  quality:
+    uses: ckoppang/pyquality/.github/workflows/quality.yml@v1
+    secrets: inherit   # only needed if the scanner repo ever goes private
+    # Optional per-repo overrides:
+    # with:
+    #   paths: "src"
+    #   python-version: "3.11"
+    #   coverage-command: "pip install -e .[test] && coverage run -m pytest && coverage json"
+    #   gate-full-scan: true
+    #   semantic-dup: true   # advisory AI clone detection (slower)

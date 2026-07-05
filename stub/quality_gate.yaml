@@ -1,0 +1,12 @@
+# OPTIONAL per-repo config override. Drop this at the scanned repo's root
+# (as quality_gate.yaml or .pyquality.yaml) only if the central defaults
+# don't fit. pyquality auto-discovers it; no flags needed.
+# Only include the keys you want to change — everything else keeps defaults.
+
+gate:
+  min_reliability_rating: C   # legacy repo: accept C for now, ratchet later
+  min_coverage: 60.0
+
+# analysis:
+#   exclude: [migrations, scripts/one_offs]
+#   max_complexity: 12

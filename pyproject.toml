@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyquality"
+version = "1.2.0"
+description = "SonarQube-style code quality analysis and quality gate for Python"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "ruff>=0.4",
+    "bandit>=1.7",
+    "radon>=6.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+semantic = ["sentence-transformers>=3.0"]
+
+[project.scripts]
+pyquality = "pyquality.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
